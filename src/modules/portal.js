@@ -50,7 +50,7 @@ document.addEventListener('click', function (e) {
     if (!sdkFactory.isSiteInWishlistMode(currentSiteConfig)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    sdkFactory.openWishlistBot(currentSiteConfig, {
+    sdk.openWishlistBot(currentSiteConfig, {
       planCode: explicitPlan,
       language: sdkFactory.getCurrentSiteLanguage()
     });
@@ -60,7 +60,7 @@ document.addEventListener('click', function (e) {
   e.stopImmediatePropagation();
   siteConfigPromise.then(function (cfg) {
     if (sdkFactory.isSiteInWishlistMode(cfg)) {
-      sdkFactory.openWishlistBot(cfg, {
+      sdk.openWishlistBot(cfg, {
         planCode: explicitPlan,
         language: sdkFactory.getCurrentSiteLanguage()
       });
@@ -507,6 +507,7 @@ if (accountRoot) {
         var sub = results[1] && results[1].subscription;
         var billing = results[2] && results[2].payments;
         var siteCfg = results[3];
+        if (me && me.client) sdkFactory.mountAccountPromo(sdk, accountRoot, siteCfg);
         var serversAllowed = sdkFactory.isSiteServersEnabled(siteCfg);
         sdkFactory.revealAuthGate();
         if (me && me.client) {
@@ -569,9 +570,9 @@ if (accountRoot) {
           var overviewPanel = accountRoot.querySelector('#panel-overview');
           var contentHost = accountRoot.querySelector('.account-content');
           if (overviewPanel) {
-            sdkFactory.mountAccountWaitlistCard(overviewPanel, siteCfg, { className: 'account-card' });
+            sdkFactory.mountAccountWaitlistCard(overviewPanel, siteCfg, { sdk, className: 'account-card' });
           } else {
-            sdkFactory.mountAccountWaitlistCard(contentHost || accountRoot, siteCfg, { prepend: true, className: 'account-card' });
+            sdkFactory.mountAccountWaitlistCard(contentHost || accountRoot, siteCfg, { sdk, prepend: true, className: 'account-card' });
           }
         } else {
           if (tabVpn) tabVpn.hidden = false;
