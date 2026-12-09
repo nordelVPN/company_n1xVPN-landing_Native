@@ -7,3 +7,7 @@
 .cache/
 .idea/
 /tg-bot/data/
+
+# Local app installers and browser extensions
+/releases/
+/production-baseline/releases/

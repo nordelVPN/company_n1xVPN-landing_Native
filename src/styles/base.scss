@@ -1,3 +1,5 @@
+@use 'sass:meta';
+
 @font-face{font-family:Exo;src:url('../assets/fonts/Exo2-Italic.ttf') format('truetype');font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:Manrope;src:url('../assets/fonts/Manrope.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
 :root{
@@ -22,5 +24,5 @@ dialog.is-closing::backdrop{animation:backdrop-out 240ms ease-in forwards}
 @media(max-width:900px){.menu-toggle{display:block}.site-header{flex-wrap:wrap;padding:16px 6%}.site-header nav{order:3;width:100%;flex-direction:column;gap:14px;font-size:1.1rem}.js #main-nav{display:none}.js #main-nav.is-open{display:flex}.header-actions{margin-left:auto}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.site-footer nav{flex-wrap:wrap;gap:14px 20px}.site-header .button{font-size:.9rem;padding:10px 18px;min-height:42px}}
 @media(max-width:600px){.site-header{gap:12px}.logo{font-size:1.15rem;gap:8px}.logo .brand-x{width:35px;height:30px}.header-actions{gap:8px}.header-actions{width:100%;justify-content:space-between}.site-header .button{display:inline-flex}dialog .logo{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@import './components/portal-status';
-@import './components/vpn-connect';
+@include meta.load-css('./components/portal-status');
+@include meta.load-css('./components/vpn-connect');

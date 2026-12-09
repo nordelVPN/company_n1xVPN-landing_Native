@@ -2,6 +2,7 @@
 'use strict';
 
 var sdkFactory = require('./vpn-portal-sdk');
+var i18n = require('./i18n');
 var QRCore = require('qrcode/lib/core/qrcode');
 function createQrMatrix(text) {
   return QRCore.create(text, { errorCorrectionLevel: 'M' }).modules;
@@ -17,59 +18,8 @@ var N1X_DEFAULT_PLANS = [
   { plan_code: 'yearly', name: '12 Months', price_minor: 5500 }
 ];
 var cachedPlans = N1X_DEFAULT_PLANS.slice();
-var currentSiteConfig = null;
-var cachedClientEmail = '';
-function syncN1xWishlistBotUrls(cfg) {
-  if (!cfg || !sdkFactory.isSiteInWishlistMode(cfg)) return;
-  var lang = sdkFactory.getCurrentSiteLanguage();
-  document.querySelectorAll('[data-wishlist-open], [data-select-plan]').forEach(function (el) {
-    var planCode = el.getAttribute('data-select-plan') || '';
-    el.setAttribute('data-wishlist-bot-url', sdkFactory.buildWishlistBotUrl(cfg, { planCode: planCode, language: lang }));
-  });
-}
-siteConfigPromise.then(function (cfg) {
-  currentSiteConfig = cfg;
-  sdkFactory.syncAccountNavLinks(sdk);
-  var isWishlist = sdkFactory.isSiteInWishlistMode(cfg);
-  document.documentElement.dataset.launchMode = isWishlist ? 'wishlist_only' : 'live';
-  if (isWishlist) {
-    var openDlg = document.querySelector('dialog[data-wishlist]');
-    if (openDlg && openDlg.open) openDlg.close();
-    syncN1xWishlistBotUrls(cfg);
-  }
-});
-document.addEventListener('languagechange', function () {
-  if (currentSiteConfig) syncN1xWishlistBotUrls(currentSiteConfig);
-});
+siteConfigPromise.then(function () { sdkFactory.syncAccountNavLinks(sdk); });
 
-document.addEventListener('click', function (e) {
-  var btn = e.target && e.target.closest && e.target.closest('[data-wishlist-open], [data-select-plan]');
-  if (!btn) return;
-  var explicitPlan = btn.getAttribute('data-select-plan') || '';
-  if (currentSiteConfig) {
-    if (!sdkFactory.isSiteInWishlistMode(currentSiteConfig)) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    sdk.openWishlistBot(currentSiteConfig, {
-      planCode: explicitPlan,
-      language: sdkFactory.getCurrentSiteLanguage()
-    });
-    return;
-  }
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  siteConfigPromise.then(function (cfg) {
-    if (sdkFactory.isSiteInWishlistMode(cfg)) {
-      sdk.openWishlistBot(cfg, {
-        planCode: explicitPlan,
-        language: sdkFactory.getCurrentSiteLanguage()
-      });
-    } else {
-      btn.click();
-    }
-  });
-}, true);
-var orderWishlistCtrl = null;
 
 function uiMsg() {
   return sdkFactory.getPortalUiMessages();
@@ -101,7 +51,6 @@ if (document.querySelector('#plans')) {
       var plans = (res && res.plans) || [];
       if (plans.length) {
         cachedPlans = plans.map(function (p) { return { plan_code: p.plan_code, name: p.name || p.plan_code }; });
-        if (orderWishlistCtrl) orderWishlistCtrl.update({ plans: cachedPlans });
       }
       plans.forEach(function (plan) {
         var btn = document.querySelector('[data-select-plan="' + plan.plan_code + '"]');
@@ -148,10 +97,8 @@ if (orderForm) {
   var syncN1xDialogLabels = function () {
     var ui = sdkFactory.getWishlistUiText();
     var regBtn = orderForm.querySelector('[data-plan-action="register"] span');
-    var wishBtn = orderForm.querySelector('[data-plan-action="wishlist"] span');
     var tgBtn = orderForm.querySelector('[data-plan-dialog-tg] span');
     if (regBtn) regBtn.textContent = ui.registerBtn;
-    if (wishBtn) wishBtn.textContent = ui.wishlistBtn;
     if (tgBtn) tgBtn.textContent = ui.telegramBtn;
   };
   syncN1xDialogLabels();
@@ -162,8 +109,6 @@ if (orderForm) {
     sdkFactory.clearFieldErrors(orderForm);
     var notice = orderForm.querySelector('[data-order-notice]');
     if (notice) sdkFactory.clearPortalStatus(notice);
-    var tgLink = orderForm.querySelector('[data-plan-dialog-tg]');
-    if (tgLink) tgLink.hidden = true;
     if (sdk.isAuthenticated() && orderForm.email && !orderForm.email.value) {
       if (cachedClientEmail) {
         orderForm.email.value = cachedClientEmail;
@@ -179,11 +124,9 @@ if (orderForm) {
   };
 
   var regActionBtn = orderForm.querySelector('[data-plan-action="register"]');
-  var wishActionBtn = orderForm.querySelector('[data-plan-action="wishlist"]');
   var noticeEl = orderForm.querySelector('[data-order-notice]');
-  var tgEl = orderForm.querySelector('[data-plan-dialog-tg]');
 
-  var submitN1xPlanDialog = function (intent, triggerBtn) {
+  var submitN1xPlanDialog = function () {
     sdkFactory.clearFieldErrors(orderForm);
     var ui = sdkFactory.getWishlistUiText();
     var emailVal = orderForm.email ? orderForm.email.value.trim() : '';
@@ -195,59 +138,18 @@ if (orderForm) {
     }
     var selected = orderForm.querySelector('[name="order-plan"]:checked');
     var plan = findN1xPlan(selected ? selected.value : 'quarterly');
-    var source = intent === 'register' ? 'plan_dialog_register' : 'plan_dialog_wishlist';
-    var meta = {
-      intent: intent,
-      source_page: 'index',
-      plan_name: plan.name,
-      price_minor: plan.price_minor,
-      currency: 'EUR'
+    if (sdk.isAuthenticated()) {
+        window.location.href = './account.html?plan=' + encodeURIComponent(plan.plan_code);
+        return;
+      }
+      sdk.savePlanSelectionHandoff({ email: emailVal, planCode: plan.plan_code });
+      window.location.href = './create-account.html?plan=' + encodeURIComponent(plan.plan_code);
     };
 
-    if (intent === 'register') {
-      sdkFactory.withFormBusy(orderForm, triggerBtn, function () {
-        var timeout = new Promise(function (resolve) { window.setTimeout(resolve, 1500); });
-        return Promise.race([
-          sdk.joinWishlist({ email: emailVal, planCode: plan.plan_code, source: source, meta: meta }).catch(function () { return null; }),
-          timeout
-        ]).then(function () {
-          if (sdk.isAuthenticated()) {
-            window.location.href = './account.html?plan=' + encodeURIComponent(plan.plan_code);
-            return;
-          }
-          sdk.savePlanSelectionHandoff({ email: emailVal, planCode: plan.plan_code });
-          window.location.href = './create-account.html?plan=' + encodeURIComponent(plan.plan_code);
-        });
-      }, { loadingText: ui.submitting });
-      return;
-    }
-
-    sdkFactory.setPortalStatus(noticeEl, ui.submitting, 'loading', { scroll: false });
-    sdkFactory.withFormBusy(orderForm, triggerBtn, function () {
-      return sdk.joinWishlist({
-        email: emailVal,
-        planCode: plan.plan_code,
-        source: source,
-        meta: meta
-      }).then(function (res) {
-        var msg = (res && res.already_registered) ? (ui.planUpdated || ui.successExisting) : ui.successNew;
-        sdkFactory.setPortalStatus(noticeEl, msg, (res && res.already_registered) ? 'info' : 'success', { scroll: false });
-        if (tgEl && currentSiteConfig && currentSiteConfig.wishlist_bot_url) {
-          tgEl.href = currentSiteConfig.wishlist_bot_url;
-          tgEl.hidden = false;
-        }
-      }).catch(function (err) {
-        if (err && err.details) sdkFactory.setFieldErrors(orderForm, err.details);
-        sdkFactory.setPortalStatus(noticeEl, sdkFactory.formatPortalApiError(err, ui.errorGeneric), 'error', { scroll: false });
-      });
-    }, { loadingText: ui.submitting });
-  };
-
-  if (regActionBtn) regActionBtn.addEventListener('click', function () { submitN1xPlanDialog('register', regActionBtn); });
-  if (wishActionBtn) wishActionBtn.addEventListener('click', function () { submitN1xPlanDialog('wishlist', wishActionBtn); });
+  if (regActionBtn) regActionBtn.addEventListener('click', function () { submitN1xPlanDialog(); });
   orderForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    submitN1xPlanDialog('register', regActionBtn || wishActionBtn);
+    submitN1xPlanDialog();
   });
 }
 
@@ -432,11 +334,11 @@ if (accountRoot) {
     var renderDevices = function (data) {
       var devices = (data && data.devices) || [];
       var limit = (data && data.limit) || 5;
-      if (devicesCountEl) devicesCountEl.textContent = devices.length + ' / ' + limit + ' devices';
+      if (devicesCountEl) devicesCountEl.textContent = devices.length + ' / ' + limit;
       if (!devicesEl) return;
       devicesEl.innerHTML = '';
       if (!devices.length) {
-        devicesEl.innerHTML = '<tr><td colspan="4">No devices connected.</td></tr>';
+        devicesEl.innerHTML = '<tr><td colspan="4" data-i18n="account.ui.noDevices">' + i18n.t('account.ui.noDevices') + '</td></tr>';
         return;
       }
       devices.forEach(function (dev) {
@@ -471,7 +373,7 @@ if (accountRoot) {
       if (!serversEl) return;
       serversEl.innerHTML = '';
       if (!servers || !servers.length) {
-        serversEl.innerHTML = '<tr><td colspan="4">No servers available for this subscription.</td></tr>';
+        serversEl.innerHTML = '<tr><td colspan="4" data-i18n="account.ui.noServers">' + i18n.t('account.ui.noServers') + '</td></tr>';
         return;
       }
       servers.forEach(function (srv) {
@@ -504,6 +406,7 @@ if (accountRoot) {
         return Promise.all([sdk.getMe(), sdk.getSubscription(), Promise.resolve({ payments: [] }), siteConfigPromise]);
       }).then(function (results) {
         var me = results[0];
+        sdkFactory.showAccountSelectedPlan(accountRoot.querySelector('#panel-overview'), me.selected_plan);
         var sub = results[1] && results[1].subscription;
         var billing = results[2] && results[2].payments;
         var siteCfg = results[3];
@@ -566,13 +469,6 @@ if (accountRoot) {
           if (panelDev) panelDev.hidden = true;
           if (accountTabs && typeof accountTabs.refresh === 'function') {
             accountTabs.refresh();
-          }
-          var overviewPanel = accountRoot.querySelector('#panel-overview');
-          var contentHost = accountRoot.querySelector('.account-content');
-          if (overviewPanel) {
-            sdkFactory.mountAccountWaitlistCard(overviewPanel, siteCfg, { sdk, className: 'account-card' });
-          } else {
-            sdkFactory.mountAccountWaitlistCard(contentHost || accountRoot, siteCfg, { sdk, prepend: true, className: 'account-card' });
           }
         } else {
           if (tabVpn) tabVpn.hidden = false;
@@ -665,7 +561,8 @@ if (accountRoot) {
       revealBtn.addEventListener('click', function () {
         revealed = !revealed;
         if (keyEl) keyEl.textContent = revealed ? accessKey : maskKey(accessKey);
-        revealBtn.textContent = revealed ? 'Hide' : 'Show';
+        revealBtn.dataset.i18n = revealed ? 'account.ui.hide' : 'account.ui.show';
+        i18n.translate(revealBtn);
       });
     }
 

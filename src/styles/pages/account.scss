@@ -37,6 +37,22 @@
 
 .account-content > *, [role="tabpanel"] { min-width: 0; max-width: 100%; }
 
+.login-form .login-field,
+.login-form .signup-line {
+  display: grid;
+  gap: 10px;
+}
+
+.login-form .signup-line {
+  justify-items: start;
+}
+
+.login-form .signup-line > p,
+.login-form .signup-line > .button,
+.login-form .login-return > .button {
+  margin: 0;
+}
+
 [data-account-promo] {
   margin-block: 1rem;
   padding: clamp(0.75rem, 3vw, 1.25rem);

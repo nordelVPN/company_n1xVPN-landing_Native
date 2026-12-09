@@ -8,13 +8,13 @@
         <span data-i18n="account.subscription">Subscription</span>
       </button>
       <button type="button" class="account-tab" role="tab" id="tab-vpn-access" aria-controls="panel-vpn-access" aria-selected="false" tabindex="-1" data-account-tab="vpn-access" data-tab="vpn-access">
-        <span>VPN &amp; Servers</span>
+        <span data-i18n="account.ui.vpn">VPN &amp; Servers</span>
       </button>
       <button type="button" class="account-tab" role="tab" id="tab-devices" aria-controls="panel-devices" aria-selected="false" tabindex="-1" data-account-tab="devices" data-tab="devices">
         <span data-i18n="account.devices">Devices</span>
       </button>
       <button type="button" class="account-tab" role="tab" id="tab-billing" aria-controls="panel-billing" aria-selected="false" tabindex="-1" data-account-tab="billing" data-tab="billing" data-billing-ui hidden>
-        <span>Billing</span>
+        <span data-i18n="account.ui.billing">Billing</span>
       </button>
       <button type="button" class="account-tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" data-account-tab="security" data-tab="security">
         <span data-i18n="account.settings">Settings</span>
@@ -36,6 +36,12 @@
       {{> brand-x}}
     </div>
 
+<aside class="account-development-notice" aria-labelledby="account-development-notice-title" style="display:flex;align-items:flex-start;gap:.75rem;margin:0 0 1.25rem;padding:.875rem 1rem;border:1px solid #bbdf40;border-inline-start:4px solid #d88a16;border-radius:.75rem;background:color-mix(in srgb, #bbdf40 12%, transparent);">
+  <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d88a16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M10.3 4.9 2.8 18a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
+  <div>
+    <strong id="account-development-notice-title" data-i18n="account.developmentNotice">We’re in the final stage of development</strong>
+  </div>
+</aside>
     <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" data-account-panel="overview" data-panel="overview">
       <div class="account-cards">
         <article class="account-card">
@@ -43,17 +49,17 @@
           <p class="account-email" data-profile-email style="margin-bottom:1rem;">—</p>
           <form data-profile-form novalidate style="display:grid;gap:0.75rem;">
             <div class="portal-status" data-profile-status data-portal-status hidden role="status" aria-live="polite"></div>
-            <input class="account-input" type="text" name="display_name" placeholder="Display name" required>
-            <button type="submit" class="outline-button">Save profile</button>
+            <input class="account-input" type="text" name="display_name" data-i18n-placeholder="account.profile.displayName" placeholder="Display name" required>
+            <button type="submit" class="outline-button" data-i18n="account.profile.save">Save profile</button>
           </form>
         </article>
 
         <article class="account-card">
           <h2 data-i18n="account.subscription">Subscription</h2>
           <h3 class="active-status" data-sub-status>—</h3>
-          <p><span data-sub-plan>—</span> · Expires: <span data-sub-expires>—</span></p>
+          <p><span data-sub-plan>—</span> · <span data-i18n="account.ui.expires">Expires:</span> <span data-sub-expires>—</span></p>
           <div class="account-buttons">
-            <a href="./index.html#plans" class="button"><span>View plans</span></a>
+            <a href="./index.html#plans" class="button"><span data-i18n="account.plans.heading">View plans</span></a>
             <button type="button" class="outline-button" data-open-tab="subscription"><span data-i18n="account.manageSubscription">Manage subscription</span></button>
           </div>
         </article>
@@ -64,7 +70,7 @@
       <article id="subscription" class="account-card">
         <h2 data-i18n="account.subscription">Subscription</h2>
         <h3 class="active-status" data-sub-status>—</h3>
-        <p><span data-sub-plan>—</span> · Expires: <span data-sub-expires>—</span></p>
+        <p><span data-sub-plan>—</span> · <span data-i18n="account.ui.expires">Expires:</span> <span data-sub-expires>—</span></p>
         <section data-account-promo aria-labelledby="account-promo-heading" hidden></section>
         <form data-account-checkout-form hidden novalidate style="display:grid;gap:0.75rem;margin:0.75rem 0;">
           <div class="portal-status" data-account-checkout-status data-portal-status hidden role="status" aria-live="polite"></div>
@@ -75,7 +81,7 @@
             <option value="yearly">12 Months — €55</option>
           </select>
           <div class="payment-providers" data-payment-providers></div>
-          <button type="submit" class="button"><span>Continue to Payment</span></button>
+          <button type="submit" class="button"><span data-i18n="checkout.continue">Continue to Payment</span></button>
         </form>
         <div class="account-buttons">
           <a href="./index.html#plans" class="outline-button"><span data-i18n="account.manageSubscription">Manage subscription</span></a>
@@ -85,16 +91,16 @@
 
     <section role="tabpanel" id="panel-vpn-access" aria-labelledby="tab-vpn-access" data-account-panel="vpn-access" data-panel="vpn-access" hidden>
       <article id="vpn-access" class="account-card">
-        <h2>VPN Key &amp; Available Servers</h2>
+        <h2 data-i18n="account.ui.servers">VPN Key &amp; Available Servers</h2>
         <div class="portal-status" data-vpn-status data-portal-status hidden role="status" aria-live="polite"></div>
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin:0.75rem 0;">
           <code data-vpn-key>••••••••••••</code>
-          <button type="button" class="outline-button" data-key-reveal>Show</button>
-          <button type="button" class="outline-button" data-key-copy>Copy</button>
+          <button type="button" class="outline-button" data-key-reveal data-i18n="account.ui.show">Show</button>
+          <button type="button" class="outline-button" data-key-copy data-i18n="account.ui.copy">Copy</button>
         </div>
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;">
-            <thead><tr><th align="left">Location</th><th align="left">Status / Load</th><th align="left">Ping</th><th align="left">Protocols</th></tr></thead>
+            <thead><tr><th align="left" data-i18n="account.ui.location">Location</th><th align="left" data-i18n="account.ui.load">Status / Load</th><th align="left">Ping</th><th align="left" data-i18n="account.ui.protocols">Protocols</th></tr></thead>
             <tbody data-servers-list><tr><td colspan="4">—</td></tr></tbody>
           </table>
         </div>
@@ -109,7 +115,7 @@
         <div class="portal-status" data-devices-status data-portal-status hidden role="status" aria-live="polite"></div>
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;">
-            <thead><tr><th align="left">Device</th><th align="left">Platform</th><th align="left">Last Active</th><th align="left">Action</th></tr></thead>
+            <thead><tr><th align="left" data-i18n="account.ui.device">Device</th><th align="left" data-i18n="account.ui.platform">Platform</th><th align="left" data-i18n="account.ui.lastActive">Last Active</th><th align="left" data-i18n="account.ui.action">Action</th></tr></thead>
             <tbody data-devices-list><tr><td colspan="4">—</td></tr></tbody>
           </table>
         </div>
@@ -118,10 +124,10 @@
 
     <section role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" data-account-panel="billing" data-panel="billing" data-billing-ui hidden>
       <article id="billing" class="account-card" data-billing-ui hidden>
-        <h2>Billing History</h2>
+        <h2 data-i18n="account.ui.history">Billing History</h2>
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;">
-            <thead><tr><th align="left">Date</th><th align="left">Plan</th><th align="left">Amount</th><th align="left">Status</th></tr></thead>
+            <thead><tr><th align="left" data-i18n="account.ui.date">Date</th><th align="left" data-i18n="checkout.planLabel">Plan</th><th align="left" data-i18n="account.ui.amount">Amount</th><th align="left" data-i18n="account.ui.status">Status</th></tr></thead>
             <tbody data-billing-list><tr><td colspan="4">—</td></tr></tbody>
           </table>
         </div>
@@ -132,14 +138,14 @@
       <article class="account-card">
         <h2 data-i18n="account.settings">Settings</h2>
         <div class="account-buttons" style="margin-top:0;margin-bottom:1.5rem;padding-top:0;border-top:0;">
-          <button type="button" class="outline-button" data-logout-all>Revoke all sessions</button>
+          <button type="button" class="outline-button" data-logout-all data-i18n="account.ui.revoke">Revoke all sessions</button>
         </div>
         <form data-password-form novalidate style="display:grid;gap:0.75rem;">
           <div class="portal-status" data-password-status data-portal-status hidden role="status" aria-live="polite"></div>
-          <input class="account-input" type="password" name="current_password" placeholder="Current password" required>
-          <input class="account-input" type="password" name="password" placeholder="New password (min 8 chars)" required minlength="8">
-          <input class="account-input" type="password" name="password_confirmation" placeholder="Confirm new password" required minlength="8">
-          <button type="submit" class="outline-button">Update password</button>
+          <input class="account-input" type="password" name="current_password" data-i18n-placeholder="auth.passwordLabel" placeholder="Current password" required>
+          <input class="account-input" type="password" name="password" data-i18n-placeholder="auth.newPasswordLabel" placeholder="New password (min 8 chars)" required minlength="8">
+          <input class="account-input" type="password" name="password_confirmation" data-i18n-placeholder="auth.confirmPasswordLabel" placeholder="Confirm new password" required minlength="8">
+          <button type="submit" class="outline-button" data-i18n="account.ui.update">Update password</button>
         </form>
       </article>
     </section>
@@ -150,9 +156,9 @@
         <p data-account-notice hidden role="status"></p>
         <form data-support-form novalidate style="display:grid;gap:0.75rem;">
           <div class="portal-status" data-support-status data-portal-status hidden role="status" aria-live="polite"></div>
-          <input class="account-input" type="text" name="subject" placeholder="Support subject" required minlength="3">
-          <textarea class="account-input" name="message" rows="4" placeholder="How can we help?" required minlength="5"></textarea>
-          <button type="submit" class="button"><span>Send support request</span></button>
+          <input class="account-input" type="text" name="subject" data-i18n-placeholder="account.ui.subject" placeholder="Support subject" required minlength="3">
+          <textarea class="account-input" name="message" rows="4" data-i18n-placeholder="account.ui.help" placeholder="How can we help?" required minlength="5"></textarea>
+          <button type="submit" class="button"><span data-i18n="account.ui.send">Send support request</span></button>
         </form>
       </article>
     </section>

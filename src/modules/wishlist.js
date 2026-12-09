@@ -25,8 +25,7 @@ if (dialog) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
     else window.setTimeout(finish, 240);
   };
-  document.querySelectorAll('[data-wishlist-open]').forEach(button => button.addEventListener('click', () => {
-    if (document.documentElement.dataset.launchMode === 'wishlist_only') return;
+  document.querySelectorAll('[data-select-plan]').forEach(button => button.addEventListener('click', () => {
     if (dialog.open) return;
     opener = button;
     const preservedEmail = form.email ? form.email.value : '';
