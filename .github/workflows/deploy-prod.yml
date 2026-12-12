@@ -45,7 +45,7 @@ jobs:
       - name: Sync files to production
         run: |
           rsync -avz --delete \
-            --exclude='.well-known/' --exclude='/releases/' \
+            --exclude='.well-known/' --exclude='/releases/' --exclude='/n1x-downloads/' --exclude='/n1x-downloads/' \
             -e "ssh -p 62224" \
             build/prod/ vpn@179.43.154.10:/var/www/vpn/data/www/n1xvpn.com/
 
