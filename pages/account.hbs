@@ -142,9 +142,9 @@
         </div>
         <form data-password-form novalidate style="display:grid;gap:0.75rem;">
           <div class="portal-status" data-password-status data-portal-status hidden role="status" aria-live="polite"></div>
-          <input class="account-input" type="password" name="current_password" data-i18n-placeholder="auth.passwordLabel" placeholder="Current password" required>
-          <input class="account-input" type="password" name="password" data-i18n-placeholder="auth.newPasswordLabel" placeholder="New password (min 8 chars)" required minlength="8">
-          <input class="account-input" type="password" name="password_confirmation" data-i18n-placeholder="auth.confirmPasswordLabel" placeholder="Confirm new password" required minlength="8">
+          <div class="account-password-field" data-password-field="0"><label for="account-password-0">Current Password</label><span class="account-password-control"><input id="account-password-0" autocomplete="current-password" class="account-input" type="password" name="current_password" required><button type="button" class="account-password-toggle" aria-label="Show password" aria-controls="account-password-0" aria-pressed="false" hidden><span class="account-password-eye" aria-hidden="true"></span></button></span></div>
+          <div class="account-password-field" data-password-field="1"><label for="account-password-1">New Password</label><span class="account-password-control"><input id="account-password-1" autocomplete="new-password" class="account-input" type="password" name="password" required minlength="8"><button type="button" class="account-password-toggle" aria-label="Show password" aria-controls="account-password-1" aria-pressed="false" hidden><span class="account-password-eye" aria-hidden="true"></span></button></span></div>
+          <div class="account-password-field" data-password-field="2"><label for="account-password-2">Confirm New Password</label><span class="account-password-control"><input id="account-password-2" autocomplete="new-password" class="account-input" type="password" name="password_confirmation" required minlength="8"><button type="button" class="account-password-toggle" aria-label="Show password" aria-controls="account-password-2" aria-pressed="false" hidden><span class="account-password-eye" aria-hidden="true"></span></button></span></div>
           <button type="submit" class="outline-button" data-i18n="account.ui.update">Update password</button>
         </form>
       </article>
