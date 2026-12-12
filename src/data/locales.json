@@ -202,7 +202,11 @@
     "account.ui.expires": "Expires:",
     "account.ui.noServers": "No servers available for this subscription.",
     "account.ui.noDevices": "No devices connected.",
-    "account.developmentNotice": "We’re in the final stage of development"
+    "account.developmentNotice": "We’re in the final stage of development",
+    "downloads.titleSuffix": "on your devices",
+    "downloads.nav": "Download",
+    "downloads.extensions": "Browser extensions",
+    "downloads.firefox": "Firefox Add-on"
   },
   "ru": {
     "auth.noAccount": "Ещё нет аккаунта?",
@@ -407,7 +411,11 @@
     "account.ui.expires": "Действует до:",
     "account.ui.noServers": "Для этой подписки нет доступных серверов.",
     "account.ui.noDevices": "Нет подключённых устройств.",
-    "account.developmentNotice": "Мы на завершающей стадии разработки"
+    "account.developmentNotice": "Мы на завершающей стадии разработки",
+    "downloads.titleSuffix": "на ваших устройствах",
+    "downloads.nav": "Скачать",
+    "downloads.extensions": "Расширения для браузера",
+    "downloads.firefox": "Дополнение Firefox"
   },
   "pl": {
     "auth.noAccount": "Nie masz jeszcze konta?",
@@ -612,7 +620,11 @@
     "account.ui.expires": "Wygasa:",
     "account.ui.noServers": "Brak dostępnych serwerów dla tej subskrypcji.",
     "account.ui.noDevices": "Brak połączonych urządzeń.",
-    "account.developmentNotice": "Jesteśmy na ostatnim etapie prac"
+    "account.developmentNotice": "Jesteśmy na ostatnim etapie prac",
+    "downloads.titleSuffix": "na Twoich urządzeniach",
+    "downloads.nav": "Pobierz",
+    "downloads.extensions": "Rozszerzenia przeglądarki",
+    "downloads.firefox": "Dodatek do Firefox"
   },
   "uk": {
     "auth.noAccount": "Ще немає акаунта?",
@@ -817,7 +829,11 @@
     "account.ui.expires": "Діє до:",
     "account.ui.noServers": "Для цієї підписки немає доступних серверів.",
     "account.ui.noDevices": "Немає підключених пристроїв.",
-    "account.developmentNotice": "Ми на завершальному етапі розробки"
+    "account.developmentNotice": "Ми на завершальному етапі розробки",
+    "downloads.titleSuffix": "на ваших пристроях",
+    "downloads.nav": "Завантажити",
+    "downloads.extensions": "Розширення для браузера",
+    "downloads.firefox": "Доповнення для Firefox"
   },
   "lt": {
     "auth.noAccount": "Dar neturi paskyros?",
@@ -1022,7 +1038,11 @@
     "account.ui.expires": "Galioja iki:",
     "account.ui.noServers": "Šiai prenumeratai serverių nėra.",
     "account.ui.noDevices": "Nėra prijungtų įrenginių.",
-    "account.developmentNotice": "Esame paskutiniame kūrimo etape"
+    "account.developmentNotice": "Esame paskutiniame kūrimo etape",
+    "downloads.titleSuffix": "jūsų įrenginiuose",
+    "downloads.nav": "Atsisiųsti",
+    "downloads.extensions": "Naršyklės plėtiniai",
+    "downloads.firefox": "„Firefox“ priedas"
   },
   "tr": {
     "auth.noAccount": "Hesabın yok mu?",
@@ -1227,7 +1247,11 @@
     "account.ui.expires": "Bitiş tarihi:",
     "account.ui.noServers": "Bu abonelik için kullanılabilir sunucu yok.",
     "account.ui.noDevices": "Bağlı cihaz yok.",
-    "account.developmentNotice": "Geliştirmenin son aşamasındayız"
+    "account.developmentNotice": "Geliştirmenin son aşamasındayız",
+    "downloads.titleSuffix": "cihazlarınızda",
+    "downloads.nav": "İndir",
+    "downloads.extensions": "Tarayıcı uzantıları",
+    "downloads.firefox": "Firefox eklentisi"
   },
   "ro": {
     "auth.noAccount": "Nu ai un cont?",
@@ -1432,7 +1456,11 @@
     "account.ui.expires": "Expiră la:",
     "account.ui.noServers": "Nu există servere disponibile pentru acest abonament.",
     "account.ui.noDevices": "Nu există dispozitive conectate.",
-    "account.developmentNotice": "Suntem în etapa finală de dezvoltare"
+    "account.developmentNotice": "Suntem în etapa finală de dezvoltare",
+    "downloads.titleSuffix": "pe dispozitivele tale",
+    "downloads.nav": "Descarcă",
+    "downloads.extensions": "Extensii de browser",
+    "downloads.firefox": "Extensie Firefox"
   },
   "de": {
     "auth.noAccount": "Noch kein Konto?",
@@ -1637,7 +1665,11 @@
     "account.ui.expires": "Läuft ab am:",
     "account.ui.noServers": "Für dieses Abonnement sind keine Server verfügbar.",
     "account.ui.noDevices": "Keine Geräte verbunden.",
-    "account.developmentNotice": "Wir befinden uns in der letzten Entwicklungsphase"
+    "account.developmentNotice": "Wir befinden uns in der letzten Entwicklungsphase",
+    "downloads.titleSuffix": "auf deinen Geräten",
+    "downloads.nav": "Herunterladen",
+    "downloads.extensions": "Browser-Erweiterungen",
+    "downloads.firefox": "Firefox-Add-on"
   },
   "sk": {
     "auth.noAccount": "Ešte nemáš účet?",
@@ -1842,7 +1874,11 @@
     "account.ui.expires": "Platí do:",
     "account.ui.noServers": "Pre toto predplatné nie sú dostupné žiadne servery.",
     "account.ui.noDevices": "Žiadne pripojené zariadenia.",
-    "account.developmentNotice": "Sme v záverečnej fáze vývoja"
+    "account.developmentNotice": "Sme v záverečnej fáze vývoja",
+    "downloads.titleSuffix": "vo vašich zariadeniach",
+    "downloads.nav": "Stiahnuť",
+    "downloads.extensions": "Rozšírenia prehliadača",
+    "downloads.firefox": "Doplnok pre Firefox"
   },
   "hr": {
     "auth.noAccount": "Nemaš račun?",
@@ -2047,7 +2083,11 @@
     "account.ui.expires": "Istječe:",
     "account.ui.noServers": "Za ovu pretplatu nema dostupnih poslužitelja.",
     "account.ui.noDevices": "Nema povezanih uređaja.",
-    "account.developmentNotice": "U završnoj smo fazi razvoja"
+    "account.developmentNotice": "U završnoj smo fazi razvoja",
+    "downloads.titleSuffix": "na vašim uređajima",
+    "downloads.nav": "Preuzmi",
+    "downloads.extensions": "Proširenja preglednika",
+    "downloads.firefox": "Dodatak za Firefox"
   },
   "sr": {
     "auth.noAccount": "Nemaš nalog?",
@@ -2252,7 +2292,11 @@
     "account.ui.expires": "Ističe:",
     "account.ui.noServers": "Za ovu pretplatu nema dostupnih servera.",
     "account.ui.noDevices": "Nema povezanih uređaja.",
-    "account.developmentNotice": "U završnoj smo fazi razvoja"
+    "account.developmentNotice": "U završnoj smo fazi razvoja",
+    "downloads.titleSuffix": "na vašim uređajima",
+    "downloads.nav": "Preuzmi",
+    "downloads.extensions": "Proširenja pregledača",
+    "downloads.firefox": "Dodatak za Firefox"
   },
   "bg": {
     "auth.noAccount": "Нямаш профил?",
@@ -2457,7 +2501,11 @@
     "account.ui.expires": "Изтича на:",
     "account.ui.noServers": "Няма налични сървъри за този абонамент.",
     "account.ui.noDevices": "Няма свързани устройства.",
-    "account.developmentNotice": "В последния етап на разработката сме"
+    "account.developmentNotice": "В последния етап на разработката сме",
+    "downloads.titleSuffix": "на вашите устройства",
+    "downloads.nav": "Изтегляне",
+    "downloads.extensions": "Разширения за браузъра",
+    "downloads.firefox": "Добавка за Firefox"
   },
   "hu": {
     "auth.noAccount": "Nincs még fiókod?",
@@ -2662,6 +2710,10 @@
     "account.ui.expires": "Lejárat:",
     "account.ui.noServers": "Ehhez az előfizetéshez nincs elérhető szerver.",
     "account.ui.noDevices": "Nincs csatlakoztatott eszköz.",
-    "account.developmentNotice": "A fejlesztés utolsó szakaszában járunk"
+    "account.developmentNotice": "A fejlesztés utolsó szakaszában járunk",
+    "downloads.titleSuffix": "az eszközeiden",
+    "downloads.nav": "Letöltés",
+    "downloads.extensions": "Böngészőbővítmények",
+    "downloads.firefox": "Firefox-bővítmény"
   }
 }

@@ -33,3 +33,41 @@
 .plan-card .button{font-size:clamp(.95rem,1.15vw,1.25rem);padding:14px 8px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:1100px){.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-card h3{font-size:clamp(1.6rem,3.4vw,2.2rem)}.plan-card .button{font-size:1.1rem}}
 @media(max-width:900px){.plans-grid{grid-template-columns:1fr}.plan-card{min-height:0}.plan-card h3{min-height:0}}
+
+.n1x-downloads {
+  padding-block: clamp(42px, 7vw, 100px);
+}
+
+.n1x-downloads .display {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.n1x-downloads em, .n1x-downloads__format { color: var(--accent-lime); }
+
+.n1x-downloads__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 20px 0 32px;
+  list-style: none;
+}
+
+.n1x-downloads__grid a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-lime);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.n1x-downloads__grid a:hover { border-color: var(--accent-lime); }
+.n1x-downloads__format { white-space: nowrap; }

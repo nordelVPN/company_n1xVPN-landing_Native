@@ -11,6 +11,7 @@ module.exports = {
   nav: [
     { href: '#the-app', label: 'The app', key: 'nav.theApp' },
     { href: '#why-n1x', label: 'Why N1X', key: 'nav.whyN1x' },
+    { href: '#downloads', label: 'Download', key: 'downloads.nav' },
     { href: '#support', label: 'Support', key: 'nav.support' }
   ],
   header: {
