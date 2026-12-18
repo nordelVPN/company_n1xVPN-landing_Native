@@ -1130,6 +1130,7 @@
 
   function ensureN1xDeviceDownloadsSection() {
     if (BRAND !== "n1x") return;
+    if (document.querySelector("#downloads [data-download-platforms]")) return;
     var anchor = document.getElementById("plans") || document.getElementById("pricing");
     if (!anchor) return;
     var d = getDict();

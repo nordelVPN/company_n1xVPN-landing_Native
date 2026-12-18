@@ -29,9 +29,12 @@ function renderPage(page, localPreregistration) {
   const body = handlebars.compile(
     fs.readFileSync(path.resolve(rootDir, page.template), 'utf8')
   )(data);
-  return handlebars.compile(fs.readFileSync(layoutPath, 'utf8'))({
+  const html = handlebars.compile(fs.readFileSync(layoutPath, 'utf8'))({
     ...data, year: new Date().getFullYear(), body
   });
+  return page.template === './pages/index.hbs'
+    ? html.replace('</head>', '<link rel="stylesheet" href="./n1x/showcase.css"></head>')
+    : html;
 }
 
 function createHtmlPlugins() {
@@ -119,7 +122,12 @@ module.exports = (env, argv) => {
         })
       }),
       new WatchPageSourcesPlugin(),
-      new CopyPlugin({ patterns: [{ from: 'src/assets/favicon.svg', to: 'assets/favicon.svg' }] }),
+      new CopyPlugin({
+        patterns: [
+          { from: 'src/assets/favicon.svg', to: 'assets/favicon.svg' },
+          { from: path.resolve(rootDir, 'src/assets/n1x'), to: 'n1x' }
+        ]
+      }),
       ...createHtmlPlugins(),
       new MiniCssExtractPlugin({
         filename: 'css/[name].[contenthash:8].css'

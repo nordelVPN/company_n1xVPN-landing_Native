@@ -1,0 +1,896 @@
+/* N1X Interactive App Demo & Pricing Cards Showcase */
+#the-app.nx-demo {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  background: #0b0b0f url(background-desktop.png) center / cover no-repeat;
+  color: #f8f0e0;
+  padding: 56px 24px;
+  border-bottom: 1px solid rgba(121, 120, 114, 0.38);
+}
+
+.nx-stage {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  max-width: 1040px;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+.nx-label,
+#plans.pricing .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #cbf806;
+  font-family: Manrope, sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.nx-label::before,
+#plans.pricing .eyebrow::before {
+  content: "";
+  flex: none;
+  width: 23px;
+  height: 17px;
+  background: url(n1x-mark.svg) center / contain no-repeat;
+}
+
+#the-app.nx-demo h2 {
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 66px);
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  color: #f8f0e0;
+  margin: 0;
+}
+
+#the-app.nx-demo h2 span:last-child {
+  display: block;
+  color: #cbf806;
+}
+
+.nx-guide {
+  max-width: 390px;
+  margin: 22px 0 16px;
+  color: #e3dfd4;
+  font-family: Manrope, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  min-height: 4.5em;
+}
+
+.nx-info {
+  color: #b7b5ac;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  margin: 0;
+}
+
+.nx-cta-slot {
+  min-height: 52px;
+  margin-top: 22px;
+}
+
+.nx-demo a.nx-main {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 26px;
+  background: #cbf806;
+  color: #0b0b10;
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 850;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 0 28px rgba(203, 248, 6, 0.28);
+  transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+.nx-demo a.nx-main:hover {
+  background: #d8ff18;
+  box-shadow: 0 0 34px rgba(216, 255, 24, 0.44);
+  transform: translateY(-1px);
+}
+
+@keyframes nx-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nx-demo a.nx-main {
+    animation: nx-appear 0.5s ease-out;
+  }
+}
+
+/* Realistic Phone Mockup — N1X Original App Interface from Просмотр.html */
+.nx-phone {
+  --ink: #fff9ee;
+  --muted: #b1b2b9;
+  --accent: #ceff16;
+  --face: #0b0c08;
+  --surface: #18191c;
+  --bg: #0b0b0f;
+  --hair: rgba(255, 249, 238, 0.1);
+  --wash: color-mix(in srgb, #ceff16 11%, #18191c);
+  position: relative;
+  justify-self: center;
+  width: min(312px, 94%);
+  aspect-ratio: 390 / 844;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 11.2% / 5.2%;
+  box-shadow: 0 0 0 5px #14161b, 0 0 0 6px #5d6266, 0 24px 55px rgba(0, 0, 0, 0.72);
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  font: 500 14px/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Manrope, sans-serif;
+  letter-spacing: -0.02em;
+  color-scheme: dark;
+  isolation: isolate;
+}
+
+.nx-demo [hidden] {
+  display: none !important;
+}
+
+.nx-time,
+.nx-brand,
+.nx-location,
+.nx-tabs {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nx-time {
+  position: relative;
+  height: 11.2cqw;
+  justify-content: space-between;
+  padding: 1.5cqw 8% 0 10%;
+  font-size: 4.1cqw;
+  font-weight: 600;
+  color: var(--ink);
+  z-index: 2;
+}
+
+.nx-time i {
+  position: absolute;
+  top: 2.5cqw;
+  left: 37%;
+  width: 26%;
+  height: 7.1cqw;
+  border-radius: 24px;
+  background: #040406;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.nx-brand {
+  justify-content: space-between;
+  height: 14cqw;
+  padding: 0 6%;
+  z-index: 2;
+}
+
+.nx-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2cqw;
+  color: var(--ink);
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-size: 5.8cqw;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.nx-brand__logo svg {
+  width: 8.8cqw;
+  height: auto;
+}
+
+.nx-brand__tools {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  color: var(--ink);
+}
+
+.nx-brand__tools span {
+  width: 9.2cqw;
+  height: 9.2cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.nx-brand__tools svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+
+/* Server & Country Picker */
+.nx-location {
+  position: relative;
+  margin: 2cqw 6% 0;
+  padding: 3cqw 3.8cqw;
+  gap: 3cqw;
+  border-radius: 3.6cqw;
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 0 0 1px var(--hair);
+  font-size: 4.1cqw;
+  z-index: 2;
+}
+
+.nx-location__badge {
+  width: 9.6cqw;
+  height: 9.6cqw;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30351d;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+
+.nx-location__badge svg {
+  width: 5.4cqw;
+  height: 5.4cqw;
+}
+
+.nx-location__badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nx-location__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqw;
+  min-width: 0;
+  flex: 1;
+}
+
+.nx-location__text small {
+  display: block;
+  color: var(--muted);
+  font-size: 3.3cqw;
+  font-weight: 450;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-location__text b {
+  display: block;
+  color: var(--ink);
+  font-size: 4.1cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-location::after {
+  content: "›";
+  margin-left: auto;
+  font-size: 6cqw;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.nx-location select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nx-location:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Circular Dial Button with N1X.json Lottie Ring & Light Beams */
+.nx-dialarea {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  flex: 1;
+  min-height: 76cqw;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.nx-dialarea::before,
+.nx-dialarea::after {
+  content: "";
+  position: absolute;
+  inset: 4% -24%;
+  background: linear-gradient(115deg, #c7ff0004 20%, #c7ff0024 62%, #c7ff0000 90%);
+  clip-path: polygon(0 10%, 21% 10%, 91% 100%, 70% 100%);
+  -webkit-mask-image: linear-gradient(transparent, black 28%, black 72%, transparent);
+  mask-image: linear-gradient(transparent, black 28%, black 72%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.nx-dialarea::after {
+  transform: scaleX(-1);
+  background: repeating-linear-gradient(134deg, #ceff160f 0 1px, transparent 1px 6px), linear-gradient(100deg, #ceff162d, #ceff1600);
+}
+
+.nx-power {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74cqw;
+  height: 74cqw;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease-out;
+}
+
+.nx-power:active {
+  transform: scale(0.965);
+}
+
+.nx-power:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.nx-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.nx-orbit svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.nx-core {
+  position: relative;
+  width: 67%;
+  height: 67%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.2cqw;
+  background: radial-gradient(ellipse at 30% 16%, #eaff87 0, #cfff0f 52%, #aed710 95%);
+  color: var(--face);
+  box-shadow: 0 0 42px #bdff164d, inset 0 1px 5px #f7ffcc;
+  font-size: 4.3cqw;
+  font-weight: 750;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nx-core svg {
+  width: 11.5cqw;
+  height: 11.5cqw;
+}
+
+.nx-core__label {
+  display: block;
+  max-width: 88%;
+  text-align: center;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.nx-power rect,
+.is-busy .nx-power path {
+  display: none;
+}
+
+.is-busy .nx-power rect {
+  display: block;
+}
+
+.is-online .nx-core,
+.is-closing .nx-core {
+  background: linear-gradient(165deg, #323529, #090b06);
+  color: var(--accent);
+  box-shadow: 0 0 55px #baff004d, inset 0 1px 2px #e0ff8655;
+}
+
+.is-closing .nx-core {
+  opacity: 0.86;
+}
+
+/* Connection Status & Timer */
+.nx-state {
+  text-align: center;
+  padding: 0 6%;
+  min-height: 17.5cqw;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.nx-state strong {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Manrope, sans-serif;
+  font-style: normal;
+  font-size: 7.1cqw;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.is-online .nx-state strong {
+  color: var(--accent);
+}
+
+.nx-state small,
+.nx-state time {
+  display: block;
+  margin-top: 1.6cqw;
+  font-size: 3.8cqw;
+  color: var(--muted);
+}
+
+.nx-state time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.045em;
+  font-size: 6.2cqw;
+  font-weight: 670;
+  color: var(--accent);
+}
+
+/* Bottom Stripes & App Navigation Menu */
+.nx-lower {
+  position: relative;
+  width: 100%;
+  padding: 3cqw 6% 6.8cqw;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.nx-stripes {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(168deg, transparent 0 52%, #bbff100b 52.5%, transparent 92%);
+  pointer-events: none;
+}
+
+.nx-stripes::before,
+.nx-stripes::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -6%;
+  width: 42%;
+  height: 72%;
+  border-top: 1.5px solid rgba(207, 255, 18, 0.55);
+  border-left: 1.5px solid rgba(207, 255, 18, 0.55);
+  transform: skew(-43deg) rotate(-8deg);
+}
+
+.nx-stripes::after {
+  bottom: -6px;
+  opacity: 0.45;
+  width: 39%;
+}
+
+.nx-tabs {
+  position: relative;
+  z-index: 1;
+  gap: 0.6cqw;
+  border-radius: 10cqw;
+  padding: 1.2cqw;
+  background: rgba(24, 25, 28, 0.94);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--hair);
+}
+
+.nx-tabs > * {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  flex: 1;
+  min-width: 0;
+  height: 13.6cqw;
+  border-radius: 9cqw;
+  font: 540 2.95cqw/1.1 -apple-system, BlinkMacSystemFont, Manrope, sans-serif;
+  font-style: normal;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0 1cqw;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nx-tabs > span.is-active {
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 680;
+  cursor: default;
+}
+
+.nx-tabs > *:not(.is-active):hover {
+  color: var(--ink);
+}
+
+.nx-tabs svg {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nx-phone::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  right: 34%;
+  bottom: 2cqw;
+  height: 1.25cqw;
+  background: rgba(255, 249, 238, 0.85);
+  border-radius: 99px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* N1X Pricing / Plans Section (Nordel structure adapted to N1X brand) */
+#plans.pricing {
+  width: min(1152px, calc(100% - 32px));
+  padding: 56px 0 44px;
+  margin: 0 auto;
+  text-align: center;
+  border-bottom: 1px solid rgba(121, 120, 114, 0.38);
+}
+
+#plans.pricing .eyebrow {
+  justify-content: center;
+}
+
+#plans.pricing h2 {
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #f8f0e0;
+  margin: 0;
+}
+
+#plans.pricing .lead {
+  margin: 14px auto 0;
+  max-width: 620px;
+  color: #c7c4bb;
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#plans.pricing .plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 56px auto 18px;
+  max-width: none;
+  align-items: stretch;
+}
+
+#plans.pricing .plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 20px;
+  min-width: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 11, 15, 0.16) 0%, rgba(18, 19, 24, 0.78) 94px, #14151b 126px),
+    var(--landscape) center top / 100% 126px no-repeat,
+    #14151b;
+  border: 1px solid rgba(248, 240, 224, 0.18);
+  border-radius: 20px;
+  color: #f8f0e0;
+  text-align: left;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  line-height: 1.42;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#plans.pricing .plan:hover {
+  border-color: rgba(203, 248, 6, 0.55);
+}
+
+#plans.pricing .plan:nth-child(1) {
+  --landscape: url(01-trial.png);
+}
+
+#plans.pricing .plan:nth-child(2) {
+  --landscape: url(02-month.png);
+}
+
+#plans.pricing .plan:nth-child(3) {
+  --landscape: url(03-three-months.png);
+  background:
+    linear-gradient(180deg, rgba(14, 18, 9, 0.14) 0%, rgba(25, 32, 14, 0.82) 94px, #181e11 126px),
+    var(--landscape) center top / 100% 126px no-repeat,
+    linear-gradient(180deg, #1b2312 18%, #121510 100%);
+  border-color: #cbf806;
+  box-shadow: 0 0 0 1px #cbf806, 0 12px 34px rgba(203, 248, 6, 0.16);
+  border-radius: 0 0 20px 20px;
+}
+
+#plans.pricing .plan:nth-child(4) {
+  --landscape: url(04-year.png);
+}
+
+.nx-ribbon,
+.nx-saving {
+  position: absolute;
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-weight: 850;
+  background: #cbf806;
+  color: #0b0b10;
+}
+
+.nx-ribbon {
+  inset: -31px -1px auto;
+  height: 31px;
+  border-radius: 18px 18px 0 0;
+  line-height: 31px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.nx-saving {
+  right: 16px;
+  top: 18px;
+  padding: 5px 10px;
+  font-size: 11px;
+  line-height: 1.1;
+  border-radius: 99px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+#plans.pricing .plan h3 {
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-weight: 850;
+  font-size: 22px;
+  color: #f8f0e0;
+  margin: 0;
+  min-height: 108px;
+  letter-spacing: -0.025em;
+  padding-right: 92px;
+}
+
+#plans.pricing .nx-plan__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: #f8f0e0;
+}
+
+#plans.pricing .nx-plan__amount {
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  color: #cbf806;
+  letter-spacing: -0.04em;
+}
+
+#plans.pricing .nx-plan__period {
+  font-size: 13px;
+  color: #d6d3ca;
+}
+
+#plans.pricing .plan-description {
+  color: #c7c4bb;
+  margin: 8px 0 18px;
+  min-height: 36px;
+  font-size: 13px;
+}
+
+#plans.pricing .plan [data-select-plan] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(203, 248, 6, 0.58);
+  color: #f8f0e0;
+  background: rgba(203, 248, 6, 0.06);
+  font-family: Exo, sans-serif;
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 850;
+  transform: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+#plans.pricing .plan:nth-child(3) [data-select-plan],
+#plans.pricing .plan [data-select-plan]:hover {
+  color: #0b0b10;
+  background: #cbf806;
+  border-color: #cbf806;
+  box-shadow: 0 0 20px rgba(203, 248, 6, 0.28);
+}
+
+#plans.pricing .plan:nth-child(3) [data-select-plan]:hover {
+  background: #d8ff18;
+  border-color: #d8ff18;
+}
+
+#plans.pricing .plan ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  border: 0;
+  color: #f1ece0;
+}
+
+#plans.pricing .plan li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 24px;
+}
+
+#plans.pricing .plan li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 15px;
+  height: 15px;
+  background: #cbf806;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 10.5 4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 10.5 4 4 8-9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#plans.pricing .plan li b {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#plans.pricing details {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(248, 240, 224, 0.1);
+}
+
+#plans.pricing details a,
+#plans.pricing summary {
+  color: #cbf806;
+}
+
+#plans.pricing summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#plans.pricing summary::-webkit-details-marker {
+  display: none;
+}
+
+#plans.pricing summary::after {
+  content: "  ›";
+}
+
+#plans.pricing [open] summary::after {
+  content: "  ⌄";
+}
+
+#plans.pricing details p {
+  margin: 10px 0 8px;
+  color: #c7c4bb;
+}
+
+#plans.pricing details a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1080px) {
+  #plans.pricing .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 740px;
+    row-gap: 48px;
+  }
+}
+
+@media (max-width: 760px) {
+  #the-app.nx-demo {
+    background-image: url(background-mobile.png);
+    padding: 40px 14px;
+  }
+  .nx-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+  .nx-label {
+    justify-content: center;
+  }
+  #the-app.nx-demo h2 {
+    font-size: clamp(32px, 9.5vw, 46px);
+  }
+  .nx-guide {
+    margin: 14px auto;
+    font-size: 16px;
+    min-height: 0;
+  }
+  .nx-cta-slot {
+    margin-top: 16px;
+    min-height: 0;
+  }
+  .nx-stage .nx-phone {
+    margin: 6px auto 0;
+  }
+}
+
+@media (max-width: 620px) {
+  #plans.pricing .plans {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 380px;
+    margin-top: 32px;
+  }
+  #plans.pricing .plan:nth-child(3) {
+    margin-top: 30px;
+  }
+}

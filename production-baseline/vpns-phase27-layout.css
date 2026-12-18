@@ -756,9 +756,8 @@ form label.privacy-consent__label,
 
 /* Align top-level landing sections on the same desktop container. */
 @media (min-width: 1024px) {
-  main > section,
-  main > section[id],
-  main > section#downloads,
+  main > section:not(.nx-demo):not(.nx-downloads):not(.pricing),
+  main > section[id]:not(.nx-demo):not(.nx-downloads):not(.pricing),
   main > .features.container {
     box-sizing: border-box;
     width: min(1600px, calc(100% - 32px));

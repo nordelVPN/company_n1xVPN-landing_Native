@@ -1,20 +1,13 @@
 {{> hero}}
 {{> app-preview}}
 {{> why-n1x}}
-<section class="landing-section n1x-downloads" id="downloads" aria-labelledby="downloads-title">
-  <h2 class="display" id="downloads-title">N1X VPN <em data-i18n="downloads.titleSuffix">on your devices</em></h2>
-  <ul class="n1x-downloads__grid">
-    <li><a href="/releases/n1x/installers/n1x-setup-latest-win64.exe" download><span>Windows x64</span><span class="n1x-downloads__format">↓ EXE</span></a></li>
-    <li><a href="/releases/n1x/installers/n1x-macos-arm64.dmg" download><span>macOS · Apple Silicon</span><span class="n1x-downloads__format">↓ DMG</span></a></li>
-    <li><a href="/releases/n1x/installers/n1x-macos-x64.dmg" download><span>macOS · Intel</span><span class="n1x-downloads__format">↓ DMG</span></a></li>
-    <li><a href="/releases/n1x/installers/n1x-universal-release.apk" download><span>Android / Android TV</span><span class="n1x-downloads__format">↓ APK</span></a></li>
-    <li><a href="/releases/n1x/installers/n1x-latest-amd64.deb" download><span>Linux · Debian / Ubuntu</span><span class="n1x-downloads__format">↓ DEB</span></a></li>
-  </ul>
-  <h3 data-i18n="downloads.extensions">Browser extensions</h3>
-  <ul class="n1x-downloads__grid">
-    <li><a href="/releases/n1x/browser-extensions/n1x-chromium.zip" download><span>Chrome / Edge / Brave</span><span class="n1x-downloads__format">↓ ZIP</span></a></li>
-    <li><a href="/releases/n1x/browser-extensions/n1x-firefox.zip" download><span data-i18n="downloads.firefox">Firefox Add-on</span><span class="n1x-downloads__format">↓ ZIP</span></a></li>
-  </ul>
+<section id="downloads" class="nx-downloads" data-vpns-downloads="true" aria-labelledby="downloads-title">
+  <div data-download-platforms></div>
+  <div class="nx-downloads__extensions">
+    <h3><span data-extension-heading>Browser extensions</span></h3>
+    <a class="browser-extension-link" href="/releases/n1x/browser-extensions/n1x-chromium.zip" download><span data-extension-chromium>Chrome / Edge / Brave</span></a>
+    <a class="browser-extension-link" href="/releases/n1x/browser-extensions/n1x-firefox.zip" download><span data-extension-firefox>Firefox Add-on</span></a>
+  </div>
 </section>
 {{> pricing}}
 {{> support}}

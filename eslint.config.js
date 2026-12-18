@@ -1,6 +1,6 @@
 module.exports = [
   {
-    ignores: ['node_modules/**', 'build/**']
+    ignores: ['node_modules/**', 'build/**', 'production-baseline/**', 'src/assets/**']
   },
   {
     files: ['src/**/*.js', 'webpack/**/*.js'],

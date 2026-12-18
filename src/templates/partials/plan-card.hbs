@@ -1,1 +1,9 @@
-<article class="plan-card cut-panel" data-plan="{{id}}"><h3 data-i18n="{{nameKey}}">{{name}}</h3><p class="price">{{price}}</p><p class="plan-devices" data-i18n="{{devicesKey}}">{{devices}}</p>{{#if note}}<p class="plan-note" data-i18n="{{noteKey}}">{{note}}</p>{{/if}}<button class="button" data-select-plan="{{id}}"><span data-i18n="{{buttonKey}}">{{button}}</span></button></article>
+<article class="plan{{#if popular}} plan--popular{{/if}}" data-plan="{{id}}">
+  {{#if popular}}<div class="nx-ribbon">{{@root.pricing.recommended}}</div>{{/if}}
+  {{#if saving}}<span class="nx-saving">{{saving}}</span>{{/if}}
+  <h3>{{name}}</h3>
+  <p class="nx-plan__price"><b class="nx-plan__amount">{{monthlyPrice}}</b> <span class="nx-plan__period">{{period}}</span></p>
+  <p class="plan-description">{{note}}</p>
+  <button class="nx-plan__cta" type="button" data-select-plan="{{id}}" data-checkout-plan="{{id}}"><span>{{button}}</span></button>
+  <ul>{{#each features}}<li>{{{this}}}</li>{{/each}}</ul>
+</article>

@@ -37,7 +37,9 @@ if (dialog) {
     const tg = dialog.querySelector('[data-plan-dialog-tg]');
     if (tg) tg.hidden = true;
     update();
-    if (typeof window.__n1xPreparePlanDialog === 'function') window.__n1xPreparePlanDialog();
+    if (typeof window.__n1xPreparePlanDialog === 'function') {
+      try { window.__n1xPreparePlanDialog(); } catch { /* Keep dialog open even if optional email prefill fails. */ }
+    }
     dialog.showModal();
   }));
   dialog.querySelector('[data-wishlist-close]').addEventListener('click', close);

@@ -1,1 +1,6 @@
-<section id="plans" class="landing-section"><div class="section-main compact"><div class="section-copy"><h2 data-i18n="pricing.title" class='display'>Choose your plan.</h2><p data-i18n="pricing.description" class='lead'>A universal VPN for play, work, and everyday online life.</p></div><div class="art">{{> brand-x}}</div></div><div class="plans-grid">{{#each pricing.plans}}{{> plan-card}}{{/each}}</div></section>
+<section class="pricing" id="plans" aria-labelledby="pricing-title">
+  <p class="eyebrow">{{pricing.eyebrow}}</p>
+  <h2 id="pricing-title">{{pricing.title}}</h2>
+  <p class="lead">{{pricing.description}}</p>
+  <div class="plans">{{#each pricing.plans}}{{> plan-card}}{{/each}}</div>
+</section>

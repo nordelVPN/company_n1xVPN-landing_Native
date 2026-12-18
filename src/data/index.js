@@ -93,13 +93,66 @@ module.exports = {
     ]
   },
   pricing: {
-    title: 'Choose your plan.',
-    description: 'A universal VPN for play, work, and everyday online life.',
+    eyebrow: 'N1X VPN plans',
+    title: 'Choose your subscription length',
+    description: 'One subscription for your phone, computer and Android TV.',
+    recommended: 'Recommended',
     plans: [
-      { id: 'trial', price: '€1', name: 'Trial - 1 month', nameKey: 'pricing.plans.0.name', devices: '5 devices', devicesKey: 'pricing.plans.0.devices', note: 'Once for a new user', noteKey: 'pricing.plans.0.note', button: 'Choose Trial', buttonKey: 'pricing.plans.0.button' },
-      { id: 'monthly', price: '€7', name: 'Next - 1 month', nameKey: 'pricing.plans.1.name', devices: '5 devices', devicesKey: 'pricing.plans.1.devices', note: '', noteKey: 'pricing.plans.1.note', button: 'Choose 1 Month', buttonKey: 'pricing.plans.1.button' },
-      { id: 'quarterly', price: '€15', name: '3 months', nameKey: 'pricing.plans.2.name', devices: '5 devices', devicesKey: 'pricing.plans.2.devices', note: '€5 per month', noteKey: 'pricing.plans.2.note', button: 'Choose 3 Months', buttonKey: 'pricing.plans.2.button' },
-      { id: 'yearly', price: '€55', name: '12 months', nameKey: 'pricing.plans.3.name', devices: '5 devices', devicesKey: 'pricing.plans.3.devices', note: '€4.58 per month', noteKey: 'pricing.plans.3.note', button: 'Choose 12 Months', buttonKey: 'pricing.plans.3.button' }
+      {
+        id: 'trial',
+        monthlyPrice: '€1',
+        period: 'for 1st month',
+        name: 'Trial',
+        note: '€1 for 1 month · once for new users',
+        button: 'Try N1X  →',
+        features: ['Up to <b>5 devices</b> at once']
+      },
+      {
+        id: 'monthly',
+        monthlyPrice: '€7',
+        period: 'per month',
+        name: '1 month',
+        note: '€7 billed for one month',
+        button: 'Choose 1 month  →',
+        features: ['Up to <b>5 devices</b> at once', 'Fastest server selection']
+      },
+      {
+        id: 'quarterly',
+        popular: true,
+        saving: 'Save €6',
+        monthlyPrice: '€5',
+        period: 'per month',
+        name: '3 months',
+        note: '€15 for 3 months instead of €21',
+        button: 'Choose 3 months  →',
+        features: [
+          'Up to <b>5 devices</b> at once',
+          'Fastest server selection',
+          '<b>24/7</b> AI support',
+          'Automatic connection checks',
+          'Extensions for Chrome, Edge, Brave and Firefox',
+          'Live chat with a specialist',
+          '<b>€1 per device per month</b> with all five connected'
+        ]
+      },
+      {
+        id: 'yearly',
+        saving: 'Save €29',
+        monthlyPrice: '€4.58',
+        period: 'per month',
+        name: '12 months',
+        note: '€55 per year instead of €84',
+        button: 'Choose 1 year  →',
+        features: [
+          'Up to <b>5 devices</b> at once',
+          'Fastest server selection',
+          '<b>24/7</b> AI support',
+          'Automatic connection checks',
+          'Extensions for Chrome, Edge, Brave and Firefox',
+          'Manage devices in your account',
+          '<b>Save €29</b> per year'
+        ]
+      }
     ]
   },
   support: {
